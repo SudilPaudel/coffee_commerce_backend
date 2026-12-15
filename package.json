@@ -7,6 +7,7 @@
     "dev": "node src/index.js",
     "start": "node src/index.js",
     "seed": "node src/seed.js",
+    "seed:assets": "node -e \"import('./src/seedAssets.js').then(m => { const files = m.syncSeedAssets(); console.log('Copied', files.length, 'files to uploads'); })\"",
     "test": "node --test tests/pricing.test.js tests/api.test.js"
   },
   "dependencies": {

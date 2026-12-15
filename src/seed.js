@@ -20,6 +20,7 @@ import {
   Audit,
   Media,
 } from "./models/index.js";
+import { syncSeedAssets } from "./seedAssets.js";
 
 const colours = {
   steel: { name: "Brushed Steel", hex: "#c5c2bb" },
@@ -93,12 +94,18 @@ const pages = [
 
 async function seed() {
   const uri = process.env.MONGO_URI || "mongodb://127.0.0.1:27017/solenne_commerce";
+  console.log("Copying seed images into uploads…");
+  const mediaFiles = syncSeedAssets();
+  console.log(`Copied ${mediaFiles.length} media files.`);
+
   await mongoose.connect(uri);
   await Promise.all(
     [User, Category, Product, Cart, Order, Coupon, Review, Page, Homepage, Recipe, Journal, Setting, Newsletter, Message, Registration, Audit, Media].map(
       (model) => model.deleteMany({})
     )
   );
+
+  await Media.insertMany(mediaFiles);
 
   const password = await bcrypt.hash("SolenneAdmin!23", 10);
   const customerPassword = await bcrypt.hash("SolenneHome!23", 10);
@@ -194,8 +201,8 @@ async function seed() {
   await Homepage.create({
     key: "home",
     announcement: "Free shipping for orders over $49",
-    heroVideo: "/uploads/1797187448958-hero-espresso.mp4",
-    heroPoster: "/uploads/1797187449021-hero-espresso-poster.png",
+    heroVideo: "/uploads/hero-espresso.mp4",
+    heroPoster: "/uploads/hero-espresso-poster.png",
     hero: [
       {
         eyebrow: "The morning ritual",
@@ -454,6 +461,10 @@ async function seed() {
   });
 
   console.log("Seeded Solenne commerce");
+  console.log(`Media library: ${mediaFiles.length} files in /uploads`);
+  console.log("Accounts:");
+  console.log("  admin@solenne.example / SolenneAdmin!23");
+  console.log("  customer@solenne.example / SolenneHome!23");
   console.log("Seed complete.");
   await mongoose.disconnect();
 }

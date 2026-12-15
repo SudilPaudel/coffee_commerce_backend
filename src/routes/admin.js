@@ -1,5 +1,4 @@
 import { Router } from "express";
-import path from "path";
 import fs from "fs";
 import multer from "multer";
 import bcrypt from "bcryptjs";
@@ -23,14 +22,14 @@ import {
 } from "../models/index.js";
 import { requireAuth, requireRole, staffRoles, contentRoles, orderRoles } from "../middleware/auth.js";
 import { canTransition, slugify, ORDER_STATUSES } from "../utils/pricing.js";
+import { uploadsDir } from "../seedAssets.js";
 
 const router = Router();
-const uploadDir = path.resolve("uploads");
-fs.mkdirSync(uploadDir, { recursive: true });
+fs.mkdirSync(uploadsDir, { recursive: true });
 
 const upload = multer({
   storage: multer.diskStorage({
-    destination: uploadDir,
+    destination: uploadsDir,
     filename: (_req, file, cb) => {
       const safe = file.originalname.replace(/[^a-zA-Z0-9._-]/g, "-");
       cb(null, `${Date.now()}-${safe}`);

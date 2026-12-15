@@ -7,6 +7,6 @@ const uri = process.env.MONGO_URI || "mongodb://127.0.0.1:27017/solenne_commerce
 
 await mongoose.connect(uri);
 const app = createApp();
-app.listen(port, () => {
-  console.log(`Solenne API listening on http://localhost:${port}`);
+app.listen(port, "0.0.0.0", () => {
+  console.log(`Solenne API listening on port ${port}`);
 });
