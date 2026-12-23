@@ -226,8 +226,8 @@ export async function seedDatabase({ ifEmpty = false, reuseConnection = false } 
   await Homepage.create({
     key: "home",
     announcement: "Free shipping for orders over $49",
-    heroVideo: "/uploads/hero-espresso.mp4",
-    heroPoster: "/uploads/hero-espresso-poster.png",
+    heroVideo: "/videos/hero-espresso.mp4",
+    heroPoster: "/images/hero-espresso-poster.png",
     hero: [
       {
         eyebrow: "The morning ritual",
