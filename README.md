@@ -1,6 +1,6 @@
 # coffee_commerce_backend
 
-Express + MongoDB API for the Solenne coffee commerce store.
+Express + MongoDB API for the Naulomatic coffee commerce store.
 
 ## Local setup
 
@@ -23,8 +23,8 @@ API listens on `http://localhost:4100`.
 
 Demo accounts after seeding:
 
-- `admin@solenne.example` / `SolenneAdmin!23`
-- `customer@solenne.example` / `SolenneHome!23`
+- `admin@naulomatic.example` / `NaulomaticAdmin!23`
+- `customer@naulomatic.example` / `NaulomaticHome!23`
 
 ## Deploy on Render
 

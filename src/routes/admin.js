@@ -87,7 +87,7 @@ router.get("/products/:id", async (req, res) => {
 router.post("/products", requireRole(...contentRoles), async (req, res) => {
   const body = { ...req.body };
   body.slug = body.slug || slugify(body.name);
-  body.sku = body.sku || `SOL-${Date.now().toString().slice(-6)}`;
+  body.sku = body.sku || `NAU-${Date.now().toString().slice(-6)}`;
   const product = await Product.create(body);
   await log(req, "create", "product", { id: product._id, name: product.name });
   res.status(201).json({ product });

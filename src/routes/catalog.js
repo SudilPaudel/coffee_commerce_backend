@@ -19,7 +19,7 @@ import { applyCoupon } from "../utils/pricing.js";
 const router = Router();
 
 router.get("/health", (_req, res) => {
-  res.json({ ok: true, service: "solenne-api" });
+  res.json({ ok: true, service: "naulomatic-api" });
 });
 
 router.get("/home", async (_req, res) => {
@@ -162,7 +162,7 @@ router.post("/newsletter", async (req, res) => {
   const email = String(req.body?.email || "").toLowerCase().trim();
   if (!email.includes("@")) return res.status(400).json({ error: "Enter a valid email address" });
   await Newsletter.updateOne({ email }, { email }, { upsert: true });
-  res.json({ message: "You are on the list. Your welcome code is SOLENNE10." });
+  res.json({ message: "You are on the list. Your welcome code is NAULO10." });
 });
 
 router.post("/contact", async (req, res) => {

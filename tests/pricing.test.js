@@ -22,7 +22,7 @@ test("standard shipping is free at the threshold", () => {
 });
 
 test("percent and fixed coupons reduce the subtotal", () => {
-  assert.equal(applyCoupon(200, { code: "SOLENNE10", type: "percent", value: 10, active: true }).discount, 20);
+  assert.equal(applyCoupon(200, { code: "NAULO10", type: "percent", value: 10, active: true }).discount, 20);
   assert.equal(applyCoupon(200, { code: "WELCOME25", type: "fixed", value: 25, minOrder: 150, active: true }).discount, 25);
 });
 
@@ -33,7 +33,7 @@ test("coupon minimum is enforced", () => {
 test("quote includes discount, shipping and GST", () => {
   const quote = quoteCart(
     [{ price: 100, quantity: 1 }],
-    { code: "SOLENNE10", type: "percent", value: 10, active: true }
+    { code: "NAULO10", type: "percent", value: 10, active: true }
   );
   assert.equal(quote.subtotal, 100);
   assert.equal(quote.discount, 10);
@@ -55,5 +55,5 @@ test("order status transitions stay on the fulfilment path", () => {
 });
 
 test("slugify makes stable product paths", () => {
-  assert.equal(slugify("Solenne Barista One"), "solenne-barista-one");
+  assert.equal(slugify("Naulomatic Barista One"), "naulomatic-barista-one");
 });

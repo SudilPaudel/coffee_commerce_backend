@@ -33,7 +33,7 @@ export function createApp() {
   );
   app.use(express.json({ limit: "2mb" }));
   app.use(morgan(process.env.NODE_ENV === "test" ? "tiny" : "dev"));
-  app.get("/api/health", (_req, res) => res.json({ ok: true, service: "solenne-api" }));
+  app.get("/api/health", (_req, res) => res.json({ ok: true, service: "naulomatic-api" }));
   app.use("/uploads", express.static(uploadsDir));
   app.use(
     "/api/auth",

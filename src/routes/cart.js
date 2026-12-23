@@ -143,7 +143,7 @@ router.post("/checkout", async (req, res) => {
     }
   }
   const presented = await present(cart, shippingMethod);
-  const orderNumber = `SOL-${new Date().toISOString().slice(0, 10).replaceAll("-", "")}-${crypto.randomBytes(3).toString("hex").toUpperCase()}`;
+  const orderNumber = `NAU-${new Date().toISOString().slice(0, 10).replaceAll("-", "")}-${crypto.randomBytes(3).toString("hex").toUpperCase()}`;
   const order = await Order.create({
     orderNumber,
     user: req.user?._id,

@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import mongoose from "mongoose";
 import { createApp } from "../src/app.js";
 
-const uri = "mongodb://127.0.0.1:27017/solenne_commerce";
+const uri = "mongodb://127.0.0.1:27017/naulomatic_commerce";
 
 async function withServer(fn) {
   const app = createApp();
@@ -43,14 +43,14 @@ test("customer can sign in and read the account", async () => {
     const login = await fetch(`${base}/api/auth/login`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ email: "customer@solenne.example", password: "SolenneHome!23" }),
+      body: JSON.stringify({ email: "customer@naulomatic.example", password: "NaulomaticHome!23" }),
     });
     const session = await login.json();
     assert.equal(login.status, 200);
     assert.ok(session.token);
     const me = await fetch(`${base}/api/auth/me`, { headers: { Authorization: `Bearer ${session.token}` } });
     const body = await me.json();
-    assert.equal(body.user.email, "customer@solenne.example");
+    assert.equal(body.user.email, "customer@naulomatic.example");
   });
 });
 
@@ -62,7 +62,7 @@ test("admin stats require a staff session", async () => {
     const login = await fetch(`${base}/api/auth/login`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ email: "admin@solenne.example", password: "SolenneAdmin!23" }),
+      body: JSON.stringify({ email: "admin@naulomatic.example", password: "NaulomaticAdmin!23" }),
     });
     const session = await login.json();
     const stats = await fetch(`${base}/api/admin/stats`, { headers: { Authorization: `Bearer ${session.token}` } });

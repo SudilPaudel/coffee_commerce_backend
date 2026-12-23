@@ -1,7 +1,7 @@
 import jwt from "jsonwebtoken";
 import { User } from "../models/index.js";
 
-export const JWT_SECRET = process.env.JWT_SECRET || "solenne-dev-secret-change-me";
+export const JWT_SECRET = process.env.JWT_SECRET || "naulomatic-dev-secret-change-me";
 
 export function signUser(user) {
   return jwt.sign(
